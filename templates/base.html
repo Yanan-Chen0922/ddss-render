@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="{{ lang|default:'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if lang == 'zh' %}格拉斯哥餐厅 finder{% else %}Glasgow Restaurant Finder{% endif %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    {% if messages %}
+    <div style="max-width: 1200px; margin: 10px auto; padding: 0 20px;">
+        {% for message in messages %}
+        <div style="padding: 15px 20px; margin-bottom: 10px; border-radius: 10px; 
+            {% if message.tags == 'success' %}background: linear-gradient(135deg, #11998e, #38ef7d); color: white;{% endif %}
+            {% if message.tags == 'error' %}background: linear-gradient(135deg, #eb3349, #f45c43); color: white;{% endif %}
+            {% if message.tags == 'warning' %}background: linear-gradient(135deg, #f093fb, #f5576c); color: white;{% endif %}
+        ">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    <header style="background: linear-gradient(135deg, #667eea, #764ba2); padding: 15px 30px;">
+        <nav style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+            <a href="{% url 'home' %}" style="color: white; font-weight: bold; text-decoration: none;">🏠 {% if lang == 'zh' %}首页{% else %}Home{% endif %}</a>
+            <a href="{% url 'saved' %}" style="color: white; text-decoration: none;">🔖 {% if lang == 'zh' %}收藏夹{% else %}Saved{% endif %}</a>
+            <a href="{% url 'settings' %}" style="color: white; text-decoration: none;">⚙️ {% if lang == 'zh' %}设置{% else %}Settings{% endif %}</a>
+
+            <div style="margin-left: auto; display: flex; align-items: center; gap: 15px;">
+                {% if user.is_authenticated %}
+                    <span style="color: white; font-weight: 500;">👤 {{ user.username }}</span>
+                    <form method="post" action="{% url 'logout' %}" style="margin: 0;">
+                        {% csrf_token %}
+                        <button type="submit" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 8px 15px; border-radius: 6px; cursor: pointer;">{% if lang == 'zh' %}登出{% else %}Logout{% endif %}</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" style="color: white; font-weight: 500;">{% if lang == 'zh' %}登录{% else %}Login{% endif %}</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer style="text-align: center; padding: 20px; color: #666; font-size: 0.9rem;">
+        <hr>
+        <p>&copy; 2026 Glasgow Restaurant Project</p>
+    </footer>
+</body>
+</html>

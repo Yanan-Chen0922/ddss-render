@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="saved-header" style="margin-bottom: 30px; text-align: center;">
+    <h1>{% if lang == 'zh' %}我的收藏清单{% else %}My Saved Restaurants{% endif %}</h1>
+    <p style="color: #666;">{% if lang == 'zh' %}管理您感兴趣的餐厅状态{% else %}Manage your restaurant preferences{% endif %}</p>
+</div>
+
+<div class="saved-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+    
+    <section class="saved-column">
+        <h2 style="border-bottom: 3px solid #e74c3c; padding-bottom: 10px;">{% if lang == 'zh' %}❤️ 核心收藏 (FAV){% else %}❤️ Favorites (FAV){% endif %}</h2>
+        <div class="list-wrapper" style="margin-top: 15px;">
+            {% for r in fav %}
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3><a href="{% url 'restaurant_detail' r.id %}?lang={{ lang }}">{{ r.name }}</a></h3>
+                    <p>{% if lang == 'zh' %}⭐ 评分:{% else %}⭐ Rating:{% endif %} {{ r.rating }}</p>
+                </div>
+            {% empty %}
+                <p style="color: #999; font-style: italic;">{% if lang == 'zh' %}暂无收藏餐厅{% else %}No favorites yet{% endif %}</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="saved-column">
+        <h2 style="border-bottom: 3px solid #f1c40f; padding-bottom: 10px;">{% if lang == 'zh' %}📍 计划想去 (WANT){% else %}📍 Want to Go (WANT){% endif %}</h2>
+        <div class="list-wrapper" style="margin-top: 15px;">
+            {% for r in want %}
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3><a href="{% url 'restaurant_detail' r.id %}?lang={{ lang }}">{{ r.name }}</a></h3>
+                    <p>{% if lang == 'zh' %}💰 均价:{% else %}💰 Price:{% endif %} {{ r.price }} {{ r.currency }}</p>
+                </div>
+            {% empty %}
+                <p style="color: #999; font-style: italic;">{% if lang == 'zh' %}暂无计划{% else %}No plans yet{% endif %}</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="saved-column">
+        <h2 style="border-bottom: 3px solid #2ecc71; padding-bottom: 10px;">{% if lang == 'zh' %}✅ 已经去过 (VISITED){% else %}✅ Visited (VISITED){% endif %}</h2>
+        <div class="list-wrapper" style="margin-top: 15px;">
+            {% for r in visited %}
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3><a href="{% url 'restaurant_detail' r.id %}?lang={{ lang }}">{{ r.name }}</a></h3>
+                    <p style="color: #27ae60;">{% if lang == 'zh' %}已打卡{% else %}Visited{% endif %}</p>
+                </div>
+            {% empty %}
+                <p style="color: #999; font-style: italic;">{% if lang == 'zh' %}尚未打卡任何餐厅{% else %}No visited restaurants yet{% endif %}</p>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+{% endblock %}

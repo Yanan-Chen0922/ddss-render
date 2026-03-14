@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-container" style="max-width: 400px; margin: 60px auto; padding: 40px; background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+    <h1 style="text-align: center; margin-bottom: 10px;">{% if lang == 'zh' %}登录系统{% else %}Login{% endif %}</h1>
+    <p style="text-align: center; color: #666; margin-bottom: 30px;">{% if lang == 'zh' %}请输入您的账号密码{% else %}Please enter your username and password{% endif %}</p>
+
+    {% if form.errors %}
+        <div style="background: #fdf2f2; color: #c0392b; padding: 12px; border-radius: 6px; margin-bottom: 20px; font-size: 0.9rem;">
+            {% if lang == 'zh' %}用户名或密码错误，请重试。{% else %}Invalid username or password.{% endif %}
+        </div>
+    {% endif %}
+
+    {% if messages %}
+        {% for message in messages %}
+        <div style="background: #fdf2f2; color: #c0392b; padding: 12px; border-radius: 6px; margin-bottom: 20px; font-size: 0.9rem;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">{% if lang == 'zh' %}用户名{% else %}Username{% endif %}</label>
+            <div class="input-wrapper">
+                {{ form.username }}
+            </div>
+        </div>
+        
+        <div style="margin-bottom: 30px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">{% if lang == 'zh' %}密码{% else %}Password{% endif %}</label>
+            <div class="input-wrapper">
+                {{ form.password }}
+            </div>
+        </div>
+
+        <button type="submit" style="width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">
+            {% if lang == 'zh' %}立即登录{% else %}Login{% endif %}
+        </button>
+    </form>
+
+    <p style="text-align: center; margin-top: 25px; font-size: 0.9rem;">
+        {% if lang == 'zh' %}还没有账号?{% else %}Don't have an account?{% endif %} <a href="{% url 'register' %}" style="color: #007bff; text-decoration: none; font-weight: bold;">{% if lang == 'zh' %}立即注册{% else %}Register{% endif %}</a>
+    </p>
+</div>
+{% endblock %}

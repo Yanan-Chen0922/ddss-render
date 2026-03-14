@@ -1,0 +1,432 @@
+/* =========================================
+   全局样式
+   ========================================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    background-image: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* =========================================
+   按钮样式
+   ========================================= */
+button, .btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+button:hover, .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+button:active, .btn:active {
+    transform: translateY(0);
+}
+
+/* 主要按钮 - 蓝色 */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+/* 成功按钮 - 绿色 */
+.btn-success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    color: white;
+}
+
+/* 危险按钮 - 红色 */
+.btn-danger {
+    background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+    color: white;
+}
+
+/* 警告按钮 - 黄色 */
+.btn-warning {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+/* 状态按钮 */
+.btn-fav { background: #e74c3c; color: white; }
+.btn-want { background: #f1c40f; color: white; }
+.btn-visited { background: #2ecc71; color: white; }
+
+/* 搜索按钮 */
+.btn-search {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    padding: 12px 30px;
+    font-weight: bold;
+}
+
+/* 语言切换按钮 */
+.btn-lang {
+    padding: 10px 20px;
+    border: 2px solid #667eea;
+    background: white;
+    color: #667eea;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.btn-lang:hover {
+    background: #667eea;
+    color: white;
+}
+
+/* =========================================
+   导航栏
+   ========================================= */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 15px 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+header nav a {
+    color: white;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+header nav a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+header button {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 15px;
+    border-radius: 6px;
+}
+
+/* =========================================
+   主容器
+   ========================================= */
+main {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    margin: 30px auto;
+    padding: 40px;
+    max-width: 1200px;
+    min-height: 80vh;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================
+   Hero 区域
+   ========================================= */
+.hero-container {
+    height: 350px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.hero-title {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.hero-subtitle {
+    font-size: 1.2em;
+    opacity: 0.9;
+    margin-bottom: 30px;
+}
+
+.hero-filter-box {
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* =========================================
+   餐厅卡片
+   ========================================= */
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.2em;
+    color: #333;
+}
+
+.card h3 a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.card h3 a:hover {
+    color: #667eea;
+}
+
+.card-info p {
+    margin: 8px 0;
+    color: #666;
+    font-size: 0.95em;
+}
+
+.detail-link-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.detail-link-btn:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* =========================================
+   表单样式
+   ========================================= */
+input, select, textarea {
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: all 0.3s;
+    background: #fafafa;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+/* =========================================
+   工具栏
+   ========================================= */
+.toolbar {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.sorting a {
+    padding: 8px 15px;
+    margin-right: 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #666;
+    transition: all 0.3s;
+}
+
+.sorting a:hover {
+    background: #667eea;
+    color: white;
+}
+
+/* =========================================
+   详情页
+   ========================================= */
+.detail-view h1 {
+    color: #333;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.user-actions {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.user-actions button {
+    padding: 12px 20px;
+    font-size: 14px;
+}
+
+/* =========================================
+   收藏页
+   ========================================= */
+.saved-column h2 {
+    padding: 15px;
+    border-radius: 10px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.saved-column:nth-child(1) h2 { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+.saved-column:nth-child(2) h2 { background: linear-gradient(135deg, #f1c40f, #f39c12); }
+.saved-column:nth-child(3) h2 { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+
+/* =========================================
+   设置页
+   ========================================= */
+.settings-container h1 {
+    color: #667eea;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 15px;
+}
+
+.settings-group h3 {
+    color: #333;
+    border-left: 4px solid #667eea;
+    padding-left: 15px;
+}
+
+/* =========================================
+   登录/注册页
+   ========================================= */
+.auth-container h1 {
+    color: #667eea;
+}
+
+.auth-container button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+}
+
+/* =========================================
+   评论区
+   ========================================= */
+.reviews-section h2 {
+    color: #333;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 10px;
+}
+
+.reviews-list .card {
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   分页
+   ========================================= */
+.pagination a {
+    padding: 10px 15px;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s;
+}
+
+.pagination a:hover {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.pagination span {
+    padding: 10px 15px;
+    color: #666;
+}
+
+/* =========================================
+   响应式
+   ========================================= */
+@media (max-width: 768px) {
+    main {
+        padding: 20px;
+        margin: 15px;
+    }
+    
+    .hero-container {
+        height: 250px;
+    }
+    
+    .hero-title {
+        font-size: 1.8em;
+    }
+    
+    .restaurant-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    header {
+        padding: 10px 15px !important;
+    }
+    
+    header nav {
+        flex-direction: column;
+        gap: 10px !important;
+    }
+}
+
+/* =========================================
+   空状态
+   ========================================= */
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: #999;
+    background: #f9f9f9;
+    border-radius: 15px;
+}
+
+.empty-state i {
+    font-size: 3em;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}

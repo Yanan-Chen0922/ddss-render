@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="hero-container" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('{% static 'images/hero-bg.jpg' %}');">
+    <div class="hero-content">
+        <h1 class="hero-title">{% if lang == 'zh' %}发现格拉斯哥最棒的美食{% else %}Discover the Best Food in Glasgow{% endif %}</h1>
+        <p class="hero-subtitle">{% if lang == 'zh' %}100+ 精选餐厅，中英双语详细信息{% else %}100+ Selected Restaurants with Bilingual Details{% endif %}</p>
+
+        <div class="hero-filter-box">
+            <form method="get" class="filter-group-inline">
+                <input type="hidden" name="lang" value="{{ lang }}">
+                <input type="hidden" name="sort" value="{{ sort }}">
+
+                <select name="category">
+                    <option value="">{% if lang == 'zh' %}所有分类{% else %}All Categories{% endif %}</option>
+                    {% for c in categories %}
+                        <option value="{{ c.id }}" {% if filters.category == c.id|stringformat:"s" %}selected{% endif %}>{{ c.slug }}</option>
+                    {% endfor %}
+                </select>
+
+                <input name="min_rating" placeholder="{% if lang == 'zh' %}最低评分{% else %}Min Rating{% endif %}" value="{{ filters.min_rating }}">
+                <input name="max_price" placeholder="{% if lang == 'zh' %}最高价格{% else %}Max Price{% endif %}" value="{{ filters.max_price }}">
+
+                <button type="submit" class="btn-search">{% if lang == 'zh' %}搜索餐厅{% else %}Search{% endif %}</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="toolbar" style="margin: 20px 0; display: flex; justify-content: space-between; align-items: center;">
+    <div class="sorting">
+        <a href="/?lang={{ lang }}&sort=rating" class="sort-link">{% if lang == 'zh' %}⭐ 按评分排序{% else %}⭐ Sort by Rating{% endif %}</a>
+        <span style="margin: 0 10px; color: #ccc;">|</span>
+        <a href="/?lang={{ lang }}&sort=price" class="sort-link">{% if lang == 'zh' %}💰 按价格排序{% else %}💰 Sort by Price{% endif %}</a>
+    </div>
+    <div class="language-switch">
+        <span>{% if lang == 'zh' %}语言: {% else %}Language: {% endif %}</span>
+        <a href="/?lang=en&sort={{ sort }}">English</a> / <a href="/?lang=zh&sort={{ sort }}">中文</a>
+    </div>
+</div>
+
+<div class="restaurant-section">
+    <div class="restaurant-grid">
+        {% for r in restaurants %}
+            <div class="card" style="
+                background-image: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)),
+                url('/static/images/{{ r.category_slug }}.{{ r.category_ext }}'),
+                url('{% static 'images/other.jpg' %}');
+                background-size: cover; background-position: center;">
+
+                <div style="padding: 20px;">
+                    <h3><a href="{% url 'restaurant_detail' r.id %}?lang={{ lang }}" style="color: #333; text-decoration: none;">{{ r.name }}</a></h3>
+                    <div class="card-info">
+                        <p>{% if lang == 'zh' %}⭐ 评分:{% else %}⭐ Rating:{% endif %} {{ r.rating }}</p>
+                        <p>{% if lang == 'zh' %}💵 均价:{% else %}💵 Avg:{% endif %} {{ r.price }} {{ r.currency }}</p>
+                    </div>
+
+                    <a href="{% url 'restaurant_detail' r.id %}?lang={{ lang }}" class="detail-link-btn">
+                       {% if lang == 'zh' %}查看详情 &rarr;{% else %}View Details &rarr;{% endif %}
+                    </a>
+                </div>
+            </div>
+        {% empty %}
+            <p style="text-align: center; padding: 50px; color: #666;">{% if lang == 'zh' %}抱歉，没有找到符合条件的餐厅。{% else %}Sorry, no restaurants found.{% endif %}</p>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="pagination" style="margin-top: 40px; text-align: center;">
+    {% if page_obj.has_previous %}
+        <a href="/?lang={{ lang }}&sort={{ sort }}&page={{ page_obj.previous_page_number }}">{% if lang == 'zh' %}上一页{% else %}Previous{% endif %}</a>
+    {% endif %}
+    <span style="margin: 0 15px;"> {% if lang == 'zh' %}第{% else %}Page{% endif %} {{ page_obj.number }} / {{ page_obj.paginator.num_pages }} {% if lang == 'zh' %}页{% else %}{% endif %} </span>
+    {% if page_obj.has_next %}
+        <a href="/?lang={{ lang }}&sort={{ sort }}&page={{ page_obj.next_page_number }}">{% if lang == 'zh' %}下一页{% else %}Next{% endif %}</a>
+    {% endif %}
+</div>
+{% endblock %}

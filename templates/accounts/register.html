@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-container" style="max-width: 450px; margin: 50px auto; padding: 40px; background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+    <h1 style="text-align: center; margin-bottom: 10px;">{% if lang == 'zh' %}创建新账号{% else %}Create Account{% endif %}</h1>
+    <p style="text-align: center; color: #666; margin-bottom: 30px;">{% if lang == 'zh' %}加入 Glasgow 餐厅探索之旅{% else %}Join the Glasgow Restaurant Discovery{% endif %}</p>
+
+    {% if form.errors %}
+        <div style="background: #fdf2f2; color: #c0392b; padding: 12px; border-radius: 6px; margin-bottom: 20px;">
+            {% if lang == 'zh' %}注册信息有误，请检查输入。{% else %}Please check your input.{% endif %}
+        </div>
+    {% endif %}
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        <div style="margin-bottom: 20px;">
+            {{ form.as_p }}
+        </div>
+        
+        <button type="submit" style="width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">
+            {% if lang == 'zh' %}提交注册{% else %}Register{% endif %}
+        </button>
+    </form>
+
+    <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+
+    <p style="text-align: center; font-size: 0.9rem;">
+        {% if lang == 'zh' %}已有账号?{% else %}Already have an account?{% endif %} <a href="{% url 'login' %}" style="color: #007bff; text-decoration: none; font-weight: bold;">{% if lang == 'zh' %}返回登录{% else %}Login{% endif %}</a>
+    </p>
+</div>
+{% endblock %}

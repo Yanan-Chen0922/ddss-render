@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="settings-container" style="max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+    <h1 style="border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 25px;">{% if lang == 'zh' %}⚙️ 系统设置{% else %}⚙️ Settings{% endif %}</h1>
+
+    <section class="settings-group" style="margin-bottom: 40px;">
+        <h3 style="margin-bottom: 15px;">🌐 {% if lang == 'zh' %}语言偏好{% else %}Language Preference{% endif %}</h3>
+        <p style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">{% if lang == 'zh' %}选择您希望显示的界面语言：{% else %}Select your preferred language:{% endif %}</p>
+        <form method="post" style="display: flex; gap: 15px;">
+            {% csrf_token %}
+            <button type="submit" name="lang" value="zh" style="padding: 10px 25px; border: 2px solid {% if lang == 'zh' %}#007bff{% else %}#ddd{% endif %}; border-radius: 8px; background: {% if lang == 'zh' %}#007bff; color: white;{% else %}white; color: #333;{% endif %}; cursor: pointer; font-weight: bold;">中文</button>
+            <button type="submit" name="lang" value="en" style="padding: 10px 25px; border: 2px solid {% if lang == 'en' %}#007bff{% else %}#ddd{% endif %}; border-radius: 8px; background: {% if lang == 'en' %}#007bff; color: white;{% else %}white; color: #333;{% endif %}; cursor: pointer; font-weight: bold;">English</button>
+        </form>
+    </section>
+
+    <section class="settings-group">
+        <h3 style="margin-bottom: 15px;">👤 {% if lang == 'zh' %}账户信息{% else %}Account Info{% endif %}</h3>
+        <div style="background: #f9f9f9; padding: 20px; border-radius: 8px;">
+            <p><strong>{% if lang == 'zh' %}当前用户:{% else %}Username:{% endif %}</strong> {{ request.user.username }}</p>
+            <p><strong>{% if lang == 'zh' %}登录时间:{% else %}Last Login:{% endif %}</strong> {{ request.user.last_login|date:"Y-m-d H:i" }}</p>
+        </div>
+    </section>
+
+    <div style="margin-top: 40px; text-align: right;">
+        <p style="font-size: 0.8rem; color: #999;">DDSS Project v1.0 | Task C Completed</p>
+    </div>
+</div>
+{% endblock %}
